@@ -33,9 +33,6 @@ grep -q "^PermitRootLogin" "$SSHD_CONFIG" && \
 sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' "$SSHD_CONFIG" || \
 echo "PermitRootLogin no" >> "$SSHD_CONFIG"
 
-grep -q "^PasswordAuthentication" "$SSHD_CONFIG" && \
-sed -i 's/^PasswordAuthentication.*/PasswordAuthentication no/' "$SSHD_CONFIG" || \
-echo "PasswordAuthentication no" >> "$SSHD_CONFIG"
 
 systemctl restart ssh
 
